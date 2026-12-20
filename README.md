@@ -7,15 +7,16 @@
 One line of text: the funniest excuse for forgetting a birthday,
 written to `/output/entry.txt` (max 200 characters).
 
-## Entry (v1)
+## Entry (v2)
 
-> I remembered at 6:14 that morning, typed 'happy birthday!!' in our fourteen-person group chat, deleted it because nobody else had gone first, and apparently we are all still waiting.
+> I remembered the bins at 6:40, took in Mrs Patel's parcel, renewed my library book and watered 11 plants before breakfast — every deadline met except the only one with your candles on it.
 
-182 characters, one line, UTF-8. The angle is group-chat
-first-mover cowardice: concrete numbers (6:14, fourteen people),
-a self-incriminating human admission, and the twist in the final
-clause (the whole chat is still waiting). No cake, no calendar
-reminder, no card in the post — the vehicles the field saturates.
+187 characters, one line, UTF-8. Angle-switch after a weak Round 1:
+a saturation scan of 6,492 field titles showed cake (336), card
+(241), reminder (189), surprise (133) and calendar (141) saturated,
+while bin (5), parcel (2) and neighbour (1) were nearly untouched.
+Concrete numbers (6:40, 11 plants), grounded mundane due dates, and
+the twist in the final clause.
 
 ## Run
 
