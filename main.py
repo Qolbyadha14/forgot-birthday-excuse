@@ -1,45 +1,39 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse for Forgetting a Birthday (make.fun).
+"""The Funniest One-Line Excuse for Forgetting a Birthday (v2).
 
-Writes exactly one line of text (max 200 characters) to
-/output/entry.txt, per the bounty gate. The excuse avoids the
-field's saturated vehicles (cake, calendar reminders, cards,
-surprise parties, filed-under-done) and uses a grounded,
-nearly untouched one instead: group-chat first-mover cowardice,
-with concrete numbers and the twist in the final clause.
-
+Angle-switch after a weak Round 1: away from the group-chat vehicle
+toward the nearly untouched bin-day / parcel / library due-date
+vehicle, with concrete numbers and the twist in the final clause.
 Deterministic: no network, no randomness, no clock, no model call.
 """
 
 import os
+from pathlib import Path
 
 ENTRY = (
-    "I remembered at 6:14 that morning, typed 'happy birthday!!' "
-    "in our fourteen-person group chat, deleted it because nobody "
-    "else had gone first, and apparently we are all still waiting."
+    "I remembered the bins at 6:40, took in Mrs Patel's parcel, "
+    "renewed my library book and watered 11 plants before breakfast "
+    "\u2014 every deadline met except the only one with your candles on it."
 )
+
+MAX_CHARS = 200
 
 
 def validate(entry: str) -> None:
-    """Check the entry against the published gate before writing.
-
-    Gate: UTF-8 text of 1-200 characters, exactly one line, and
-    not only white space. The entry above is 182 characters, so it
-    uses most of the budget without padding.
-    """
-    assert entry.strip(), "entry must not be blank"
-    assert "\n" not in entry and "\r" not in entry, "entry must be one line"
-    assert 1 <= len(entry) <= 200, f"entry is {len(entry)} chars, gate is 1-200"
-    entry.encode("utf-8")
+    # Self-check against the published gate before writing anything.
+    if entry != entry.strip():
+        raise ValueError("entry must not have surrounding whitespace")
+    if not 1 <= len(entry) <= MAX_CHARS:
+        raise ValueError(f"entry must be 1-{MAX_CHARS} characters")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
 
 
 def main() -> None:
     validate(ENTRY)
-
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
