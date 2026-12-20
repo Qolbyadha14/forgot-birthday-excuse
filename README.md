@@ -7,16 +7,17 @@
 One line of text: the funniest excuse for forgetting a birthday,
 written to `/output/entry.txt` (max 200 characters).
 
-## Entry (v2)
+## Entry (v3) — "The Postman Got Your Party"
 
-> I remembered the bins at 6:40, took in Mrs Patel's parcel, renewed my library book and watered 11 plants before breakfast — every deadline met except the only one with your candles on it.
+> I set my doorbell to play 'Happy Birthday' instead of ding-dong so I'd remember; nobody visited for nine days, so when the postman finally rang, he got the full song, the party popper, and your card.
 
-187 characters, one line, UTF-8. Angle-switch after a weak Round 1:
-a saturation scan of 6,492 field titles showed cake (336), card
-(241), reminder (189), surprise (133) and calendar (141) saturated,
-while bin (5), parcel (2) and neighbour (1) were nearly untouched.
-Concrete numbers (6:40, 11 plants), grounded mundane due dates, and
-the twist in the final clause.
+199 characters, one line, UTF-8. Angle-switch after v2 judged weak
+(Round 2 #2,056/5,625 provisional): a saturation scan of 9,403 field
+titles showed memory/brain (1,943), calendar/reminder (503),
+cake/candle (483), card (340) and timezone/leap (325) saturated,
+while doorbell and postman appeared in zero titles. A reminder
+system that worked perfectly for the wrong person: concrete number
+(nine days), grounded household detail, twist in the final clause.
 
 ## Run
 
@@ -27,7 +28,7 @@ MAKEFUN_OUTPUT_DIR=. python3 main.py   # writes ./entry.txt
 
 Deterministic: no network, no randomness, no clock, no model call.
 The program validates its own output against the bounty gate
-(1–200 characters, one line) before writing.
+(1–200 characters, one line) before and after writing.
 
 ## License
 
